@@ -1,0 +1,30 @@
+MST Optimization Strategy & Anomaly Detection
+
+1. MST Algorithm (Kruskal's Algorithm)
+- The core algorithm chosen to reconstruct the Phantom Troupe network is Kruskal's Algorithm.
+- Strategy: We treat the network as an undirected, weighted graph where members are nodes and Nen connections are edges.
+- We employ a Disjoint Set Union (DSU) / Union-Find data structure to efficiently keep track of connected components and detect cycles.
+- Valid edges are sorted in ascending order of their weights.
+- We iteratively pick the edge with the smallest weight and add it to the MST, provided it does not form a cycle with the already added edges.
+- The process stops when we have exactly (V - 1) edges in the MST, where V is the number of nodes (13).
+
+2. Complexity
+- Sorting the edges takes O(E log E) time.
+- The Union-Find operations (Find and Union) take nearly O(1) time due to path compression and union by rank.
+- Thus, the overall time complexity of the MST reconstruction is dominated by sorting, which is O(E log E), making it highly optimized for dynamic updates.
+
+3. Anomaly Detection Logic
+- In this specialized network, a connection is considered stable only if its weight is strictly positive and within the valid Nen range of 1 to 20.
+- An edge is flagged as CURSED if:
+  a. weight <= 0 (Not strictly positive)
+  b. weight < 1 (Out of lower bounds)
+  c. weight > 20 (Out of upper bounds)
+  d. weight is not a valid number
+- Suspicion Levels:
+  - HIGH: Assigned if the weight <= 0 or is entirely invalid. This indicates a severe anomaly or hostile interference.
+  - MEDIUM: Assigned if weight > 20. Indicates an overload of Nen connection.
+  - LOW: For other minor validation issues.
+  
+4. Why Cursed Edges are Excluded
+- Any edge flagged as an anomaly violates the stability requirements of the network. Including such an edge in the MST would corrupt the entire structure, leading to an invalid Spiders' Web.
+- Therefore, the anomaly detection phase is run strictly BEFORE the MST computation, acting as a filter. Cursed edges are entirely ignored during the Kruskal's edge sorting and selection phase.

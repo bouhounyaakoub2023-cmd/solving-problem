@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GREED ISLAND: THE SPIDER'S WEB</title>
+    <meta name="description" content="Dynamic Phantom Troupe graph, cursed-edge detection, and MST reconstruction using Kruskal’s Algorithm.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- 1. Hero Section -->
+        <header class="hero glass-panel">
+            <div class="hero-content">
+                <h1>GREED ISLAND: <span class="gold-text">THE SPIDER'S WEB</span></h1>
+                <p class="subtitle">Dynamic Phantom Troupe graph, cursed-edge detection, and MST reconstruction using Kruskal’s Algorithm.</p>
+                <div class="badges">
+                    <span class="badge">13 Nodes</span>
+                    <span class="badge">Kruskal MST</span>
+                    <span class="badge anomaly-badge">Cursed Edge Detection</span>
+                    <span class="badge highlight-badge">Total Weight: <span id="hero-total-weight">78</span></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Column: Visualization & Controls -->
+            <div class="col-left">
+                <!-- 4. Interactive Graph Visualization -->
+                <section class="glass-panel map-section" id="visualization">
+                    <h2><span class="neon-text">Spider's Web</span> Network</h2>
+                    <div class="svg-container" id="graph-container">
+                        <!-- SVG will be injected here by JS -->
+                    </div>
+                    <div id="edge-tooltip" class="tooltip hidden">
+                        <!-- Edge details on click -->
+                    </div>
+                </section>
+
+                <!-- 5. Controls Section -->
+                <section class="glass-panel controls-section" id="controls">
+                    <h2>Network Override Controls</h2>
+                    
+                    <div class="control-grid">
+                        <!-- Add Edge -->
+                        <div class="control-card">
+                            <h3>Add Edge</h3>
+                            <div class="input-group">
+                                <input type="number" id="add-from" placeholder="From Node (1-13)" min="1" max="13">
+                                <input type="number" id="add-to" placeholder="To Node (1-13)" min="1" max="13">
+                                <input type="number" id="add-weight" placeholder="Weight">
+                                <button onclick="handleAddEdge()" class="btn-primary">Add Edge</button>
+                            </div>
+                        </div>
+
+                        <!-- Remove Edge -->
+                        <div class="control-card">
+                            <h3>Remove Edge</h3>
+                            <div class="input-group">
+                                <input type="text" id="remove-id" placeholder="Edge ID (e.g. 1-2)">
+                                <button onclick="handleRemoveEdge()" class="btn-danger">Remove</button>
+                            </div>
+                        </div>
+
+                        <!-- Update Weight -->
+                        <div class="control-card">
+                            <h3>Update Weight</h3>
+                            <div class="input-group">
+                                <input type="text" id="update-id" placeholder="Edge ID">
+                                <input type="number" id="update-weight" placeholder="New Weight">
+                                <button onclick="handleUpdateWeight()" class="btn-warning">Update</button>
+                            </div>
+                        </div>
+
+                        <!-- Search Node -->
+                        <div class="control-card">
+                            <h3>Search Node</h3>
+                            <div class="input-group">
+                                <input type="number" id="search-node" placeholder="Node (1-13)" min="1" max="13">
+                                <button onclick="handleSearchNode()" class="btn-secondary">Search</button>
+                            </div>
+                            <div id="search-results" class="search-results"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Data, Reports, Explanations -->
+            <div class="col-right">
+                <!-- 6. MST Result Section -->
+                <section class="glass-panel mst-section" id="mst-result">
+                    <div class="section-header">
+                        <h2>MST Reconstruction Result</h2>
+                        <span class="algorithm-tag">Algorithm: Kruskal</span>
+                    </div>
+                    <div class="mst-summary">
+                        <div class="stat-box">
+                            <span class="stat-label">MST Complete</span>
+                            <span class="stat-value" id="mst-complete-status">YES</span>
+                        </div>
+                        <div class="stat-box highlight">
+                            <span class="stat-label">Total Weight</span>
+                            <span class="stat-value" id="mst-total-weight">78</span>
+                        </div>
+                    </div>
+                    <div class="mst-edges-list">
+                        <h3>Current MST Edges</h3>
+                        <ul id="mst-edges-container">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 7. Anomaly Report Section -->
+                <section class="glass-panel anomaly-section" id="anomaly-report">
+                    <div class="section-header">
+                        <h2>Anomaly Report</h2>
+                        <div class="pulse-indicator"></div>
+                    </div>
+                    <div id="anomaly-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- 3. Initial Graph Data Section -->
+                <section class="glass-panel data-section" id="graph-data">
+                    <h2>Graph Data Ledger</h2>
+                    <div class="table-container">
+                        <table id="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Edge ID</th>
+                                    <th>From</th>
+                                    <th>To</th>
+                                    <th>Weight</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="data-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. Problem Overview Section -->
+                <section class="glass-panel overview-section">
+                    <h2>Problem Overview</h2>
+                    <p>
+                        The user is given a dynamic graph system representing the Phantom Troupe network. 
+                        The goal is to maintain the graph, detect cursed edges, and compute the Minimum Spanning Tree (MST) 
+                        while excluding invalid connections.
+                    </p>
+                </section>
+
+                <!-- 8. Algorithm Explanation Section -->
+                <section class="glass-panel algo-section">
+                    <h2>Kruskal’s Algorithm Strategy</h2>
+                    <ul class="algo-steps">
+                        <li>Sort valid edges by ascending weight.</li>
+                        <li>Use Union-Find / Disjoint Set Union.</li>
+                        <li>Add an edge only if it does not create a cycle.</li>
+                        <li>Stop when MST has nodes - 1 edges.</li>
+                        <li>Cursed edges are filtered before MST computation.</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
